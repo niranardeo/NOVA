@@ -101,8 +101,9 @@ The example above is synthetic, not a real model prediction.
 - Empty-alert handling and evidence-grounded explanations
   require further integration testing.
 - Evidence privacy and data-sharing approval remain required.
-- The complete classifier-to-Qwen pipeline has not yet been
-  verified using schema version 1.1.
+- Schema version 1.1 was subsequently verified through
+  bounded V3 integration testing. Explanation quality
+  and generalization remain limitations.
 
 ## Qwen Integration
 
@@ -144,11 +145,11 @@ from actual CICIDS2017 validation predictions:
 
 These results were obtained using the earlier alert contract.
 Schema version 1.1 introduces additional traceability metadata
-and stricter validation that still require end-to-end verification.
+and stricter validation that were subsequently evaluated
+through the documented V3 integration workflow.
 
-Qwen3.5-4B has been tested separately using Ollama, but the
-complete classifier-to-Qwen integration has not yet been
-verified end to end.
+Qwen3.5-4B was subsequently evaluated through the V3
+classifier-to-Qwen integration workflow using Ollama.
 
 ### JSON Files for Qwen
 
@@ -171,14 +172,22 @@ approved network-flow evidence.
 6. Preserve alert IDs for traceability.
 7. Handle empty alert lists correctly.
 
-### Remaining Qwen Integration Work
+### Integration Verification and Remaining Work
 
-The complete classifier-to-Qwen pipeline has not yet been
-verified end to end using schema version 1.1.
+The documented V3 integration verified schema version 1.1
+and confirmed alignment of 126,498 classifier-generated
+alerts with their validation records.
+
+Twenty selected alerts were processed through Qwen,
+producing 8 explained and 12 abstained responses, with
+no final rejected or failed responses.
+
+See [V3 Integration Results](qwen_v3_integration_results.md)
+for the recorded evaluation and its limitations.
 
 The final Qwen response format requires team agreement.
 
-Before final integration, the team must verify that Qwen:
+Future regression testing should continue to verify that Qwen:
 
 - Handles empty alert lists without inventing attacks.
 - Uses only evidence provided in the input JSON.

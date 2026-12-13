@@ -5,7 +5,7 @@
 - Every identifier, predicted class and evidence value came back unchanged.
 - Every final answer passed the automated checks.
 
-That shows the pipeline is correct. It does not show the explanations are good: the human review has not been done, and a claim-by-claim check found recurring problems (section 9).
+That shows the pipeline is correct. It does not show the explanations are good: the subsequent human review identified explanation-quality limitations, and a claim-by-claim check found recurring problems (section 9).
 
 | Question | Answer |
 |---|---|
@@ -14,7 +14,7 @@ That shows the pipeline is correct. It does not show the explanations are good: 
 | Explained / abstained / rejected / failed | **8 / 12 / 0 / 0** |
 | Identifiers, classes and evidence preserved | **Yes, all 20**, checked independently against the source files |
 | Jenn's reported classifier results | **Reproduced exactly** from her exports and the validation labels (section 4) |
-| Explanation quality | **Not evaluated by people yet.** Provisional findings in section 9 |
+| Explanation quality | **Preliminary human evaluation completed.** See the supplemental human evaluation section. |
 | Reserved test split | Not extracted, opened, hashed or read |
 
 ## 1. Inputs
@@ -155,7 +155,7 @@ So the abstention count should be reported, but not read as a measure of evidenc
 
 ## 9. Explanation quality (provisional)
 
-**The 0–2 human scores have not been given.** What follows are objective checks against the source evidence and provisional notes. The human review in the worksheet decides quality.
+**The 0–2 human scores were not available during the original integration evaluation.** What follows are objective checks against the source evidence and provisional notes. The subsequent human review is summarized in the supplemental section.
 
 **What held in all 20 answers:**
 - every value quoted was supplied or a correct rounding of it ("approx 0.13 bytes/s" for 0.127621948);
@@ -233,7 +233,7 @@ Qwen handles each alert on its own and never sees the other classifier's predict
 |---|---|
 | Classifier performance | Jenn's preliminary validation results, **reproduced exactly** from her exports (section 4). Qwen changes no prediction |
 | Pipeline correctness | **Shown** on 20 real alerts, with every alert in both exports aligned to the V3 validation file (profile matched; hashes not pinned) |
-| Explanation correctness, grounding, usefulness | **Not evaluated by people.** Provisional findings in section 9 |
+| Explanation correctness, grounding, usefulness | **Preliminary human evaluation completed.** See the supplemental human evaluation section. |
 | Prioritization | Not measured: `priority` stays `null` |
 | Effect on false positives or false negatives | **Not shown, and not claimed.** Qwen explains alerts already raised, so it cannot recover any of the 552 (DT) or 851 (RF) missed attacks. It explains true and false positives alike, and its caution did not follow correctness in this sample |
 
@@ -256,3 +256,52 @@ Nothing further is needed for the integration. For the report:
 4. Optional: pin the SHA-256 values in section 1 if the team later wants a fully verified label.
 
 To reproduce the verified run, see the testing guide, step "6c (handoff)".
+
+
+---
+
+## Supplemental Human Evaluation Results
+
+This section documents the preliminary human evaluation completed
+after the original V3 integration assessment. It does not modify
+the original classifier predictions, inference results, or
+automated validation findings.
+
+Kevin Villon reviewed 20 selected V3 alerts, including ten
+Decision Tree alerts and ten Random Forest alerts.
+
+The responses were evaluated using the project's 0-2 scoring
+rubric.
+
+| Criterion | Mean Score | Responses Scored |
+|---|---:|---:|
+| Explanation accuracy | 1.30/2 | 20 |
+| Evidence grounding | 0.80/2 | 20 |
+| Uncertainty handling | 2.00/2 | 20 |
+| Consistency | 2.00/2 | 16 |
+| Analyst usefulness | 1.15/2 | 20 |
+
+Consistency was not applicable to four responses.
+Alert prioritization was not scored.
+
+The results identify strengths in uncertainty handling and
+consistency, alongside limitations in evidence grounding,
+explanation accuracy, and analyst usefulness.
+
+Automated response acceptance does not establish explanation
+accuracy. Human review remains necessary before interpreting
+AI-generated statements as security findings.
+
+The evaluation was limited to 20 selected alerts and one
+reviewer. These findings should not be generalized to all
+classifier-generated alerts or interpreted as evidence of
+improved detection performance.
+
+Supporting evidence:
+
+- [Completed Human Evaluation](../NOVA_Qwen_Review_Kevin.csv)
+- [Human Evaluation Rubric](qwen_review_rubric.md)
+- [Evaluation Criteria](qwen_evaluation_criteria.md)
+
+The original integration report remains a record of the
+technical evaluation conducted before the human review.
