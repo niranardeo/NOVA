@@ -240,8 +240,10 @@ and local AI inference components.
 Third-party security advisories, licensing requirements,
 and usage restrictions remain applicable.
 
-Project-level licensing is subject to team agreement and
-applicable university intellectual property requirements.
+NOVA's original software and project-owned documentation
+are licensed under the [MIT License](LICENSE).
+Third-party materials remain subject to their respective
+licenses and usage restrictions.
 
 ## 11. Supporting Documentation
 

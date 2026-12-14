@@ -520,8 +520,11 @@ for the implementation and supporting experimental evidence.
 NOVA was developed as an academic capstone project at
 Pace University.
 
-Project-level licensing remains subject to team agreement
-and applicable university intellectual property requirements.
+NOVA's original software and project-owned documentation
+are licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 NOVA Project Contributors
+(Nira Nardeo, Jennifer Silva, Paul Mash, and Kevin Villon).
 
 Third-party datasets, models, libraries, and other external
 resources remain subject to their respective licensing
