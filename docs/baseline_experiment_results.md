@@ -134,7 +134,7 @@ are maintained in the NOVA repository.
 - Minority-class recall remains weaker, particularly for Bots.
 - No statistical significance analysis has been performed.
 - The model artifacts are stored locally and are not included in Git.
-- Subsequent classifier-to-Qwen integration testing successfully processed 20 real V3 validation alerts; human explanation-quality evaluation remains pending. See `docs/qwen_v3_integration_results.md`.
+- Subsequent classifier-to-Qwen integration testing successfully processed 20 real V3 validation alerts; a subsequent preliminary human explanation-quality evaluation was completed using 20 selected alerts and one reviewer. See `docs/qwen_v3_integration_results.md`.
 - Evidence-unit definitions require confirmation against V3 preprocessing.
 
 ## 8. Remaining Work
@@ -147,7 +147,7 @@ Remaining activities:
 1. Review the classifier comparison with the team.
 2. Investigate Bots and Web Attacks misclassifications.
 3. Review preprocessing and potential data leakage.
-4. Complete human evaluation of Qwen explanations.
+4. Expand the completed preliminary human evaluation with additional alerts and independent reviewers.
 5. Preserve the reserved test dataset until the team
    agrees on the final evaluation procedure.
 
