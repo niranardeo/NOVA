@@ -512,7 +512,7 @@ for the implementation and supporting experimental evidence.
 - [Qwen Evaluation Criteria](docs/qwen_evaluation_criteria.md)
 - [Completed Human Evaluation](NOVA_Qwen_Review_Kevin.csv)
 - [Security Testing Evidence](tests/security%20test%20logs)
-- [Project Plan and Contributions](project-management/IT%20691%20Fa2026%20Capstone%20TEAM%201%20NOVA_Project_Plan_1123.xlsx)
+- [Project Plan and Contributions](https://github.com/niranardeo/NOVA/blob/main/docs/IT%20691%20Fa2026%20Capstone%20TEAM%201%20NOVA_Project_Plan_1214.xlsx)
 - [Evaluated Project Release](https://github.com/niranardeo/NOVA/releases/tag/v1.0.0-week12)
 
 ## Licensing and Third-Party Materials
